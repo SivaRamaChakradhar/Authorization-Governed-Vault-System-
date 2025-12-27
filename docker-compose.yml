@@ -1,0 +1,21 @@
+services:
+  blockchain:
+    image: node:18-alpine
+    command: npx hardhat node --hostname 0.0.0.0
+    ports:
+      - "8545:8545"
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=development
+
+  deployer:
+    build: .
+    depends_on:
+      - blockchain
+    command: sh ./docker/entrypoint.sh
+    volumes:
+      - .:/app
+    environment:
+      - HARDHAT_NETWORK=local

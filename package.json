@@ -1,0 +1,16 @@
+{
+  "name": "authorization-governed-vault-system",
+  "version": "1.0.0",
+  "description": "Secure vault system with authorization manager",
+  "main": "scripts/deploy.js",
+  "scripts": {
+    "test": "npx hardhat test"
+  },
+  "dependencies": {
+    "ethers": "^6.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  }
+}
